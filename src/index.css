@@ -143,6 +143,16 @@
 }
 
 @layer components {
+  .hero-carousel-image {
+    object-position: center;
+  }
+
+  @media (max-width: 767px) {
+    .hero-carousel-image {
+      object-position: var(--mobile-object-position, center);
+    }
+  }
+
   .section-padding {
     @apply py-20 md:py-28 lg:py-32 px-4 md:px-8;
   }
