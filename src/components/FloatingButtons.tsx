@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import { Phone, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -10,14 +10,36 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 
 const FloatingButtons = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let animationFrame = 0;
+
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 300);
+      if (animationFrame) return;
+
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        const scrollableHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollableHeight) * 100))
+          : 0;
+
+        setShowScrollTop(window.scrollY > 300);
+        setScrollProgress(progress);
+      });
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -32,10 +54,11 @@ const FloatingButtons = () => {
         <Button
           onClick={scrollToTop}
           size="icon"
-          className="w-10 h-10 rounded-full bg-gray-200 dark:bg-muted hover:bg-primary hover:text-primary-foreground text-gray-700 dark:text-foreground shadow-md transition-all duration-300 animate-fade-in"
-          aria-label="Scroll to top"
+          className="scroll-progress-button h-10 w-10 rounded-full text-gray-700 shadow-md transition-colors duration-200 hover:text-primary-foreground dark:text-foreground animate-fade-in"
+          aria-label={`Scroll to top; ${Math.round(100 - scrollProgress)}% of the page remains below`}
+          style={{ "--scroll-progress": `${scrollProgress}%` } as CSSProperties}
         >
-          <ArrowUp className="w-4 h-4" />
+          <ArrowUp className="h-4 w-4" />
         </Button>
       )}
       

@@ -183,6 +183,32 @@
     @apply border-2 border-primary text-primary font-medium px-8 py-3 rounded-lg transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
   }
 
+  .scroll-progress-button {
+    --scroll-progress: 0%;
+    border: 3px solid transparent !important;
+    background:
+      linear-gradient(hsl(var(--muted)), hsl(var(--muted))) padding-box,
+      conic-gradient(
+        from 0deg,
+        hsl(var(--primary)) 0%,
+        hsl(var(--primary)) var(--scroll-progress),
+        hsl(var(--foreground) / 0.38) var(--scroll-progress),
+        hsl(var(--foreground) / 0.38) 100%
+      ) border-box !important;
+  }
+
+  .scroll-progress-button:hover {
+    background:
+      linear-gradient(hsl(var(--primary)), hsl(var(--primary))) padding-box,
+      conic-gradient(
+        from 0deg,
+        hsl(var(--primary-foreground)) 0%,
+        hsl(var(--primary-foreground)) var(--scroll-progress),
+        hsl(var(--primary-foreground) / 0.4) var(--scroll-progress),
+        hsl(var(--primary-foreground) / 0.4) 100%
+      ) border-box !important;
+  }
+
   .feature-icon {
     @apply w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground;
   }
